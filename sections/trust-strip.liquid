@@ -1,0 +1,90 @@
+{% comment %}
+  Section: Trust Strip
+  Description: A thin, dark band with 4 core trust signals.
+{% endcomment %}
+
+{{ 'theme.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .trust-strip--{{ section.id }} {
+    background-color: var(--dark-surface);
+    color: var(--bg);
+    padding: 16px 5%;
+    border-bottom: 1px solid var(--dark-bg);
+  }
+
+  .trust-strip__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 16px 32px;
+  }
+
+  .trust-strip__item {
+    font-size: 13px;
+    font-weight: var(--font-weight-medium);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+  }
+
+  /* Add dot separator between items on desktop */
+  @media screen and (min-width: 750px) {
+    .trust-strip__item:not(:last-child)::after {
+      content: '·';
+      margin-left: 32px;
+      color: var(--muted);
+    }
+  }
+</style>
+
+<section class="trust-strip--{{ section.id }}">
+  <div class="trust-strip__container">
+    {% for block in section.blocks %}
+      <div class="trust-strip__item" {{ block.shopify_attributes }}>
+        {{ block.settings.text | escape }}
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Trust Strip",
+  "tag": "section",
+  "class": "section",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "text",
+      "name": "Trust Signal",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "100% Verified"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Trust Strip",
+      "blocks": [
+        { "type": "text", "settings": { "text": "500+ Cards In Stock" } },
+        { "type": "text", "settings": { "text": "100% Verified" } },
+        { "type": "text", "settings": { "text": "Direct Japan Sourcing" } },
+        { "type": "text", "settings": { "text": "Secure Prepaid Checkout" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

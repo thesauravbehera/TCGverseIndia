@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product-tcg",
+      "settings": {
+        "verification_note": "Sealed and verified authentic. Shrink wrap is guaranteed original."
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

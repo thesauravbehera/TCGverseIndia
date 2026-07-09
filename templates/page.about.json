@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page"
+    },
+    "tcg_basics": {
+      "type": "tcg-basics"
+    }
+  },
+  "order": [
+    "main",
+    "tcg_basics"
+  ]
+}

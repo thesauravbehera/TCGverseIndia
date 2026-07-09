@@ -1,0 +1,118 @@
+{% comment %}
+  Section: Shipping Policy
+  Description: Scannable block for packaging standards and dispatch timelines.
+{% endcomment %}
+
+{{ 'theme.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .shipping-policy {
+    padding: 80px 5%;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .shipping-policy__title {
+    margin-bottom: 48px;
+    text-align: center;
+  }
+
+  .shipping-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .shipping-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .shipping-card {
+    background-color: var(--surface);
+    padding: 32px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+
+  .shipping-card__icon {
+    width: 32px;
+    height: 32px;
+    margin-bottom: 16px;
+    color: var(--fg);
+  }
+
+  .shipping-card__title {
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+
+  .shipping-card__text {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.5;
+    margin: 0;
+  }
+</style>
+
+<section class="shipping-policy">
+  <h1 class="shipping-policy__title">{{ section.settings.title | escape }}</h1>
+
+  <div class="shipping-grid">
+    <div class="shipping-card">
+      <svg class="shipping-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="2" y="4" width="20" height="16" rx="2" ry="2"></rect>
+        <path d="M2 8h20"></path>
+        <path d="M12 16v-4"></path>
+        <path d="M8 16v-4"></path>
+        <path d="M16 16v-4"></path>
+      </svg>
+      <h3 class="shipping-card__title">Armor-Grade Packaging</h3>
+      <p class="shipping-card__text">Every raw single is sleeved, placed in a rigid top-loader, and sealed in a team bag. Slabs are bubble-wrapped. All orders ship in crush-proof mailers.</p>
+    </div>
+
+    <div class="shipping-card">
+      <svg class="shipping-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10"></circle>
+        <polyline points="12 6 12 12 16 14"></polyline>
+      </svg>
+      <h3 class="shipping-card__title">Dispatch Timeline</h3>
+      <p class="shipping-card__text">All items are in-hand in our facility. Orders placed before 2PM IST are dispatched the same day. Standard delivery takes 2-4 business days.</p>
+    </div>
+
+    <div class="shipping-card">
+      <svg class="shipping-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+      </svg>
+      <h3 class="shipping-card__title">Prepaid Only</h3>
+      <p class="shipping-card__text">To prevent fraudulent orders and ensure inventory accuracy for genuine collectors, we operate on a strictly prepaid basis. COD is not available.</p>
+    </div>
+
+    <div class="shipping-card">
+      <svg class="shipping-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+        <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+        <line x1="12" y1="22.08" x2="12" y2="12"></line>
+      </svg>
+      <h3 class="shipping-card__title">Damage Claims</h3>
+      <p class="shipping-card__text">We record the packaging of every high-value order. If your package arrives tampered with, do not accept it. Contact us immediately with an unboxing video.</p>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Shipping Policy Info",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "SHIPPING & LOGISTICS"
+    }
+  ]
+}
+{% endschema %}

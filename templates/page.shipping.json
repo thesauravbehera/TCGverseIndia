@@ -1,0 +1,10 @@
+{
+  "sections": {
+    "shipping_policy": {
+      "type": "shipping-policy"
+    }
+  },
+  "order": [
+    "shipping_policy"
+  ]
+}

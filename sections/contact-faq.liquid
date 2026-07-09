@@ -1,0 +1,158 @@
+{% comment %}
+  Section: Contact FAQ
+  Description: WhatsApp contact and FAQ accordion.
+{% endcomment %}
+
+{{ 'theme.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .contact-faq {
+    padding: 80px 5%;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .contact-faq__header {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+
+  .contact-methods {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+    margin-bottom: 64px;
+  }
+
+  .contact-faq__accordion {
+    border-top: 1px solid var(--border);
+  }
+
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .faq-item__summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 0;
+    cursor: pointer;
+    font-family: var(--font-heading-family);
+    font-weight: var(--font-weight-bold);
+    font-size: 18px;
+    list-style: none; /* Hide default arrow */
+  }
+
+  .faq-item__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item__icon {
+    width: 20px;
+    height: 20px;
+    transition: transform 0.2s ease;
+  }
+
+  details[open] .faq-item__icon {
+    transform: rotate(180deg);
+  }
+
+  .faq-item__content {
+    padding-bottom: 24px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+</style>
+
+<section class="contact-faq">
+  <div class="contact-faq__header">
+    <h1>{{ section.settings.title | escape }}</h1>
+    <p style="color: var(--muted); margin-top: 16px;">We are available Mon-Sat, 10AM to 6PM IST.</p>
+  </div>
+
+  <div class="contact-methods">
+    {% if section.settings.whatsapp_link != blank %}
+      <a href="{{ section.settings.whatsapp_link }}" class="pill-button pill-button--primary" target="_blank">
+        WhatsApp Us
+      </a>
+    {% endif %}
+    {% if section.settings.email_address != blank %}
+      <a href="mailto:{{ section.settings.email_address }}" class="pill-button pill-button--secondary">
+        Email Support
+      </a>
+    {% endif %}
+  </div>
+
+  <div class="contact-faq__accordion">
+    {% for block in section.blocks %}
+      <details class="faq-item" {{ block.shopify_attributes }}>
+        <summary class="faq-item__summary">
+          {{ block.settings.question | escape }}
+          <svg class="faq-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </summary>
+        <div class="faq-item__content">
+          {{ block.settings.answer | escape }}
+        </div>
+      </details>
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contact & FAQ",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "CONTACT US"
+    },
+    {
+      "type": "url",
+      "id": "whatsapp_link",
+      "label": "WhatsApp Link (wa.me/...)"
+    },
+    {
+      "type": "text",
+      "id": "email_address",
+      "label": "Support Email"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "FAQ Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "Are these cards authentic?"
+        },
+        {
+          "type": "textarea",
+          "id": "answer",
+          "label": "Answer",
+          "default": "Yes, all cards are 100% verified authentic Japanese prints."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact & FAQ",
+      "blocks": [
+        { "type": "faq", "settings": { "question": "Are these cards authentic?", "answer": "Yes. Every single item we sell is sourced directly from trusted distributors in Japan and physically verified by our team. We guarantee 100% authenticity on all slabs, singles, and sealed boxes." } },
+        { "type": "faq", "settings": { "question": "Do you offer Cash on Delivery (COD)?", "answer": "No. Due to the high value of these collectibles, we strictly operate on a prepaid basis." } },
+        { "type": "faq", "settings": { "question": "How do you grade the condition of raw singles?", "answer": "We strictly adhere to NM (Near Mint), LP (Lightly Played), MP (Moderately Played), and HP (Heavily Played). We provide high-resolution macro scans of the front and back of all high-value singles so you know exactly what you are getting." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

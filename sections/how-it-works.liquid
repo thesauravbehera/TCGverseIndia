@@ -1,0 +1,160 @@
+{% comment %}
+  Section: How It Works
+  Description: 4 numbered steps, monoline icons, no borders, spacing-based grouping.
+{% endcomment %}
+
+{{ 'theme.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .how-it-works--{{ section.id }} {
+    padding: 80px 5%;
+    background-color: var(--surface);
+  }
+
+  .how-it-works__container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .how-it-works__header {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+
+  .how-it-works__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .how-it-works__grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 64px 48px;
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .how-it-works__grid {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+    }
+  }
+
+  .how-step {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .how-step__icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 24px;
+    color: var(--fg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .how-step__icon svg {
+    width: 100%;
+    height: 100%;
+    stroke: currentColor;
+    stroke-width: 1.5px;
+    fill: none;
+  }
+
+  .how-step h3 {
+    font-size: 20px;
+    margin-bottom: 8px;
+  }
+
+  .how-step p {
+    color: var(--muted);
+    font-size: 15px;
+    margin: 0;
+  }
+</style>
+
+<section class="how-it-works--{{ section.id }}">
+  <div class="how-it-works__container">
+    <div class="how-it-works__header">
+      <h2>{{ section.settings.title | escape }}</h2>
+    </div>
+    
+    <div class="how-it-works__grid">
+      {% for block in section.blocks %}
+        <div class="how-step" {{ block.shopify_attributes }}>
+          <div class="how-step__icon">
+            {% if block.settings.custom_svg != blank %}
+              {{ block.settings.custom_svg }}
+            {% else %}
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="16"></line>
+                <line x1="8" y1="12" x2="16" y2="12"></line>
+              </svg>
+            {% endif %}
+          </div>
+          <h3>{{ forloop.index }}. {{ block.settings.title | escape }}</h3>
+          <p>{{ block.settings.text | escape }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "How It Works",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "HOW IT WORKS"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "html",
+          "id": "custom_svg",
+          "label": "Icon (SVG Code)",
+          "info": "Paste monoline SVG code here. stroke-width 1.5px."
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Step Title"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Description",
+          "default": "Step description goes here."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "How It Works",
+      "blocks": [
+        { "type": "step", "settings": { "title": "Browse Inventory", "text": "All items are in-hand and verified." } },
+        { "type": "step", "settings": { "title": "Secure Checkout", "text": "Prepaid only for maximum security." } },
+        { "type": "step", "settings": { "title": "Safe Packaging", "text": "Rigid top-loaders and protective mailers." } },
+        { "type": "step", "settings": { "title": "Fast Delivery", "text": "Dispatched within 24 hours." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

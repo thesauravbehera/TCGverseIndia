@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product-tcg",
+      "settings": {
+        "verification_note": "Case and certification verified directly against the grading company's database."
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

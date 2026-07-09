@@ -1,0 +1,128 @@
+{% comment %}
+  Section: Testimonials
+  Description: Social proof quotes. Spacing based.
+{% endcomment %}
+
+{{ 'theme.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .testimonials--{{ section.id }} {
+    padding: 80px 5%;
+    background-color: var(--bg);
+  }
+
+  .testimonials__container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .testimonials__header {
+    margin-bottom: 64px;
+    text-align: center;
+  }
+
+  .testimonials__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .testimonials__grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+  }
+
+  .testimonial-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .testimonial-card__quote {
+    font-size: clamp(18px, 2vw, 24px);
+    font-weight: var(--font-weight-medium);
+    color: var(--fg);
+    line-height: 1.4;
+    margin-bottom: 24px;
+    letter-spacing: -0.01em;
+  }
+
+  .testimonial-card__author {
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: var(--font-weight-medium);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+</style>
+
+<section class="testimonials--{{ section.id }}">
+  <div class="testimonials__container">
+    {% if section.settings.title != blank %}
+      <div class="testimonials__header">
+        <h2>{{ section.settings.title | escape }}</h2>
+      </div>
+    {% endif %}
+
+    <div class="testimonials__grid">
+      {% for block in section.blocks %}
+        <div class="testimonial-card" {{ block.shopify_attributes }}>
+          <div class="testimonial-card__quote">
+            "{{ block.settings.quote | escape }}"
+          </div>
+          <div class="testimonial-card__author">
+            — {{ block.settings.author | escape }}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "COMMUNITY TRUST"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "quote",
+      "name": "Testimonial",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Quote",
+          "default": "[PLACEHOLDER QUOTE]"
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Author",
+          "default": "[PLACEHOLDER NAME]"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonials",
+      "blocks": [
+        { "type": "quote", "settings": { "quote": "Finally a reliable way to get high-grade Japanese slabs without dealing with customs.", "author": "[PLACEHOLDER]" } },
+        { "type": "quote", "settings": { "quote": "Packaging was bulletproof. Card arrived exactly as photographed.", "author": "[PLACEHOLDER]" } },
+        { "type": "quote", "settings": { "quote": "The macro shots on the site made it so easy to verify condition before buying.", "author": "[PLACEHOLDER]" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,123 @@
+{% comment %}
+  Section: TCG Footer
+  Description: Giant faint wordmark footer spanning the bottom.
+{% endcomment %}
+
+{{ 'theme.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .tcg-footer {
+    background-color: var(--dark-bg);
+    color: var(--bg);
+    padding-top: 80px;
+    overflow: hidden;
+  }
+
+  .tcg-footer__top {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 5% 80px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .tcg-footer__top {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .tcg-footer__block h4 {
+    color: var(--bg);
+    margin-bottom: 24px;
+    font-size: 14px;
+    letter-spacing: 0.06em;
+  }
+
+  .tcg-footer__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .tcg-footer__list li {
+    margin-bottom: 12px;
+  }
+
+  .tcg-footer__list a {
+    color: rgba(250, 250, 250, 0.7);
+    text-decoration: none;
+    font-size: 15px;
+    transition: color 0.2s ease;
+  }
+
+  .tcg-footer__list a:hover {
+    color: var(--bg);
+  }
+
+  .tcg-footer__bottom {
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    /* Giant faint wordmark */
+    border-top: 1px solid var(--dark-surface);
+  }
+
+  .tcg-footer__wordmark {
+    font-family: var(--font-heading-family);
+    font-weight: var(--font-weight-bold);
+    font-size: clamp(60px, 15vw, 280px);
+    line-height: 0.75;
+    text-transform: uppercase;
+    color: var(--dark-surface); /* Faint, low contrast */
+    user-select: none;
+    white-space: nowrap;
+    letter-spacing: -0.04em;
+    margin: 0;
+    padding: 0;
+    transform: translateY(15%);
+  }
+</style>
+
+<footer class="tcg-footer">
+  <div class="tcg-footer__top">
+    <div class="tcg-footer__block">
+      <h4>SHOP</h4>
+      <ul class="tcg-footer__list">
+        <li><a href="/collections/booster-boxes">Booster Boxes</a></li>
+        <li><a href="/collections/singles">Singles</a></li>
+        <li><a href="/collections/slabs">Graded Slabs</a></li>
+      </ul>
+    </div>
+    <div class="tcg-footer__block">
+      <h4>SUPPORT</h4>
+      <ul class="tcg-footer__list">
+        <li><a href="/pages/shipping">Shipping Policy</a></li>
+        <li><a href="/pages/contact">Contact / FAQ</a></li>
+      </ul>
+    </div>
+    <div class="tcg-footer__block">
+      <h4>TCGVERSE</h4>
+      <ul class="tcg-footer__list">
+        <li><a href="/pages/about">About Us</a></li>
+        <li><a href="/pages/about#basics">TCG Basics</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tcg-footer__bottom">
+    <div class="tcg-footer__wordmark">
+      TCGVERSE
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "TCG Footer",
+  "settings": []
+}
+{% endschema %}

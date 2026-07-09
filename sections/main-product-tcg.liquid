@@ -1,0 +1,230 @@
+{% comment %}
+  Section: Main Product TCG
+  Description: Custom product template for TCG items.
+{% endcomment %}
+
+{{ 'theme.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .product-tcg {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 5%;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  @media screen and (min-width: 900px) {
+    .product-tcg {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .product-tcg__media {
+    position: relative;
+    background-color: var(--surface);
+    border-radius: 4px;
+    overflow: hidden;
+    aspect-ratio: 3/4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .product-tcg__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .product-tcg__info {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .product-tcg__vendor {
+    color: var(--muted);
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 8px;
+  }
+
+  .product-tcg__title {
+    margin-bottom: 16px;
+  }
+
+  .product-tcg__price {
+    font-size: 24px;
+    font-weight: var(--font-weight-medium);
+    margin-bottom: 32px;
+  }
+
+  .product-tcg__meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 32px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+  }
+
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .meta-item__label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .meta-item__value {
+    font-weight: var(--font-weight-medium);
+    font-size: 15px;
+  }
+
+  .product-tcg__verification {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: var(--surface);
+    padding: 16px;
+    border-radius: 4px;
+    margin-bottom: 32px;
+  }
+
+  .product-tcg__verification-icon {
+    color: var(--accent);
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+
+  .product-tcg__verification-text p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  
+  .product-tcg__verification-text strong {
+    color: var(--fg);
+  }
+
+  .product-tcg__actions {
+    margin-top: auto;
+  }
+
+  .product-tcg__form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .product-tcg__submit {
+    width: 100%;
+    padding: 18px;
+  }
+</style>
+
+<section class="product-tcg">
+  <div class="product-tcg__media">
+    {%- if product.selected_or_first_available_variant.featured_image -%}
+      {{ product.selected_or_first_available_variant.featured_image | image_url: width: 1200 | image_tag: loading: 'eager' }}
+    {%- elsif product.featured_image -%}
+      {{ product.featured_image | image_url: width: 1200 | image_tag: loading: 'eager' }}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+    {%- endif -%}
+  </div>
+
+  <div class="product-tcg__info">
+    <div class="product-tcg__vendor">{{ product.vendor }}</div>
+    <h1 class="product-tcg__title">{{ product.title | escape }}</h1>
+    <div class="product-tcg__price">{{ product.price | money }}</div>
+
+    <div class="product-tcg__meta-grid">
+      {% if product.metafields.custom.set != blank %}
+        <div class="meta-item">
+          <span class="meta-item__label">Set</span>
+          <span class="meta-item__value">{{ product.metafields.custom.set }}</span>
+        </div>
+      {% endif %}
+      {% if product.metafields.custom.card_number != blank %}
+        <div class="meta-item">
+          <span class="meta-item__label">Card Number</span>
+          <span class="meta-item__value">{{ product.metafields.custom.card_number }}</span>
+        </div>
+      {% endif %}
+      {% if product.metafields.custom.condition != blank %}
+        <div class="meta-item">
+          <span class="meta-item__label">Condition</span>
+          <span class="meta-item__value">{{ product.metafields.custom.condition }}</span>
+        </div>
+      {% endif %}
+      {% if product.metafields.custom.language != blank %}
+        <div class="meta-item">
+          <span class="meta-item__label">Language</span>
+          <span class="meta-item__value">{{ product.metafields.custom.language }}</span>
+        </div>
+      {% endif %}
+      {% if product.metafields.custom.grade != blank %}
+        <div class="meta-item">
+          <span class="meta-item__label">Grade</span>
+          <span class="meta-item__value">{{ product.metafields.custom.grading_company }} {{ product.metafields.custom.grade }}</span>
+        </div>
+      {% endif %}
+      {% if product.metafields.custom.certification_number != blank %}
+        <div class="meta-item">
+          <span class="meta-item__label">Cert Number</span>
+          <span class="meta-item__value">{{ product.metafields.custom.certification_number }}</span>
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="product-tcg__verification">
+      <svg class="product-tcg__verification-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+      </svg>
+      <div class="product-tcg__verification-text">
+        <strong>Verified Authentic</strong>
+        <p>{{ section.settings.verification_note }}</p>
+      </div>
+    </div>
+
+    <div class="product-tcg__actions">
+      {%- form 'product', product, class: 'product-tcg__form' -%}
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+        
+        <button type="submit" name="add" class="pill-button pill-button--primary product-tcg__submit"
+          {% if product.selected_or_first_available_variant.available == false %}disabled{% endif %}>
+          {%- if product.selected_or_first_available_variant.available -%}
+            Add to Cart
+          {%- else -%}
+            Sold Out
+          {%- endif -%}
+        </button>
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "TCG Product Layout",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "verification_note",
+      "label": "Verification Note",
+      "default": "Inspected by our Tokyo team before vaulting."
+    }
+  ]
+}
+{% endschema %}
