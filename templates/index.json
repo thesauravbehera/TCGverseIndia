@@ -3,8 +3,8 @@
     "tcg_hero": {
       "type": "hero",
       "settings": {
-        "headline": "OWN THE ORIGINAL",
-        "subhead": "Verified Pokémon cards, sourced from Japan, delivered securely.",
+        "headline": "OWN THE ORIGINAL.",
+        "subhead": "Every card in our vault is sourced directly from Japan, verified by us, and shipped straight to your door — no third-party sellers, no guesswork.",
         "primary_cta_label": "Shop the Vault",
         "primary_cta_link": "shopify://collections/all",
         "secondary_cta_label": "How Verification Works",
@@ -12,10 +12,70 @@
       }
     },
     "trust_strip": {
-      "type": "trust-strip"
+      "type": "trust-strip",
+      "blocks": {
+        "stat_1": {
+          "type": "text",
+          "settings": {
+            "text": "500+ Cards In Stock"
+          }
+        },
+        "stat_2": {
+          "type": "text",
+          "settings": {
+            "text": "100% Verified & Authenticated"
+          }
+        },
+        "stat_3": {
+          "type": "text",
+          "settings": {
+            "text": "Direct Japan Sourcing"
+          }
+        },
+        "stat_4": {
+          "type": "text",
+          "settings": {
+            "text": "Secure Prepaid Checkout"
+          }
+        }
+      },
+      "block_order": [
+        "stat_1",
+        "stat_2",
+        "stat_3",
+        "stat_4"
+      ]
     },
     "category_grid": {
-      "type": "category-grid"
+      "type": "category-grid",
+      "blocks": {
+        "cat_1": {
+          "type": "category",
+          "settings": {
+            "title": "Booster Boxes",
+            "description": "Factory-sealed, direct from Japan. What's on the box is what's inside."
+          }
+        },
+        "cat_2": {
+          "type": "category",
+          "settings": {
+            "title": "Singles",
+            "description": "Individually inspected cards — front, back, and condition, verified before listing."
+          }
+        },
+        "cat_3": {
+          "type": "category",
+          "settings": {
+            "title": "Slabs",
+            "description": "Professionally graded and certified. Buy with the grade already proven."
+          }
+        }
+      },
+      "block_order": [
+        "cat_1",
+        "cat_2",
+        "cat_3"
+      ]
     },
     "auth_vault": {
       "type": "authentication-vault",
@@ -23,29 +83,29 @@
         "step_1": {
           "type": "step",
           "settings": {
-            "title": "Sourced in Japan",
-            "text": "Acquired directly from trusted Tokyo dealers and verified distributors."
+            "title": "Sourced",
+            "text": "Every card and box is sourced directly — from Japanese wholesale partners, marketplaces, or trusted dealers. No unverified resellers in the chain."
           }
         },
         "step_2": {
           "type": "step",
           "settings": {
             "title": "Inspected",
-            "text": "Under high-magnification for surface, edge, and print lines."
+            "text": "Before anything is listed, we personally check condition, centering, and authenticity markers under proper lighting."
           }
         },
         "step_3": {
           "type": "step",
           "settings": {
             "title": "Photographed",
-            "text": "Macro imagery of front, back, and holofoil."
+            "text": "You see exactly what you're buying — real macro photos of the actual card, not a stock image."
           }
         },
         "step_4": {
           "type": "step",
           "settings": {
-            "title": "Vaulted & Listed",
-            "text": "Stored securely until it ships to you."
+            "title": "Listed",
+            "text": "Only then does it go live, with its real condition grade attached."
           }
         }
       },
@@ -56,15 +116,63 @@
         "step_4"
       ],
       "settings": {
-        "title": "THE AUTHENTICATION VAULT",
-        "text": "We don't just broker cards. We acquire, inspect, and vault them. Here is our exact process."
+        "title": "WHAT \"VERIFIED\" ACTUALLY MEANS",
+        "text": ""
       }
     },
     "how_it_works": {
-      "type": "how-it-works"
+      "type": "how-it-works",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Browse the vault",
+            "text": "Pick your card, box, or slab."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Pay securely",
+            "text": "Prepaid checkout, no surprises."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Get confirmed instantly",
+            "text": "WhatsApp + email confirmation the moment you order."
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "title": "It arrives protected",
+            "text": "Packed to keep your card in the exact condition you bought it in."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4"
+      ]
     },
     "testimonials": {
-      "type": "testimonials"
+      "type": "testimonials",
+      "blocks": {
+        "quote_1": {
+          "type": "quote",
+          "settings": {
+            "quote": "[PLACEHOLDER — add real customer quote]",
+            "author": "[PLACEHOLDER NAME]"
+          }
+        }
+      },
+      "block_order": [
+        "quote_1"
+      ]
     }
   },
   "order": [
