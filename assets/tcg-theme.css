@@ -1,0 +1,147 @@
+/* 
+  TCGverse India — Base Theme CSS 
+  Brand fusion: Nike (restraint + confidence) × Antigravity (structural precision)
+*/
+
+:root {
+  /* Colors */
+  --bg: #FAFAFA;            /* Snow */
+  --surface: #F5F5F5;       /* Light Gray — cards, inputs */
+  --dark-bg: #0F0F0F;       /* Deep Charcoal — showcase/footer blocks */
+  --dark-surface: #1F1F21;
+  
+  --fg: #111111;            /* Primary text, never pure black */
+  --muted: #707072;         /* Secondary text */
+  --disabled: #9E9EA0;
+  
+  --border: #CACACB;
+  
+  --accent: #B8862E;        /* Muted antique gold — verification/authenticity signal ONLY */
+  --success: #007D48;
+  --warn: #D33918;
+  --danger: #D30005;
+
+  /* Typography */
+  /* Inter Tight for headings, Inter for body - Make sure these are loaded via Shopify font picker or Google Fonts */
+  --font-heading-family: 'Inter Tight', 'Geist Sans', sans-serif;
+  --font-body-family: 'Inter', sans-serif;
+  
+  --font-weight-body: 400;
+  --font-weight-medium: 510; /* UI labels */
+  --font-weight-bold: 590;   /* Headlines/buttons */
+  
+  --spacing-group-inner: 12px;
+  --spacing-group-outer: 48px;
+}
+
+/* Global Reset & Base */
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body-family);
+  font-weight: var(--font-weight-body);
+  line-height: 1.5;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6, .display-text {
+  font-family: var(--font-heading-family);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  margin-top: 0;
+  color: var(--fg);
+}
+
+.display-text {
+  font-size: clamp(48px, 6vw, 72px);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: clamp(24px, 3vw, 32px);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+p {
+  max-width: 65ch; /* Optimal reading length */
+  margin-bottom: var(--spacing-group-inner);
+}
+
+/* Accessibility */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Buttons */
+.pill-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 28px;
+  border-radius: 30px;
+  font-family: var(--font-heading-family);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  text-decoration: none;
+  letter-spacing: 0.06em;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+  border: none;
+}
+
+.pill-button--primary {
+  background-color: var(--fg);
+  color: var(--bg);
+}
+
+.pill-button--primary:hover {
+  background-color: #000;
+  transform: translateY(-1px);
+}
+
+.pill-button--secondary {
+  background-color: transparent;
+  color: var(--fg);
+  border: 1.5px solid var(--border);
+}
+
+.pill-button--secondary:hover {
+  border-color: var(--fg);
+}
+
+.pill-button--dark-surface {
+  background-color: var(--bg);
+  color: var(--fg);
+}
+
+.pill-button--dark-surface-ghost {
+  background-color: transparent;
+  color: var(--bg);
+  border: 1.5px solid rgba(250,250,250,0.3);
+}
+
+.pill-button--dark-surface-ghost:hover {
+  border-color: var(--bg);
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,261 @@
+{% comment %}
+  Section: Authentication Vault
+  Description: Antigravity-style deep-charcoal showcase block. Stepper on one side, macro loupe-style photo on the other.
+{% endcomment %}
+
+{{ 'theme.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .auth-vault--{{ section.id }} {
+    background-color: var(--dark-bg);
+    color: var(--bg);
+    padding: 80px 5%;
+    width: 100%;
+    /* Antigravity structural break look */
+    border-top: 1px solid var(--dark-surface);
+    border-bottom: 1px solid var(--dark-surface);
+  }
+
+  .auth-vault__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+
+  @media screen and (min-width: 900px) {
+    .auth-vault__container {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .auth-vault__header {
+    margin-bottom: 48px;
+  }
+
+  .auth-vault__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--accent);
+    font-weight: var(--font-weight-medium);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 16px;
+  }
+
+  .auth-vault__badge svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .auth-vault__title {
+    color: var(--bg);
+    margin-bottom: 16px;
+  }
+
+  .auth-vault__stepper {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    position: relative;
+  }
+
+  /* Connecting line for stepper */
+  .auth-vault__stepper::before {
+    content: '';
+    position: absolute;
+    top: 12px;
+    bottom: 12px;
+    left: 11px;
+    width: 1px;
+    background-color: var(--dark-surface);
+    z-index: 1;
+  }
+
+  .auth-step {
+    display: flex;
+    gap: 24px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .auth-step__indicator {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: var(--dark-bg);
+    border: 1.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: var(--font-weight-bold);
+    color: var(--border);
+    flex-shrink: 0;
+  }
+
+  /* Highlight first/active step */
+  .auth-step:first-child .auth-step__indicator {
+    border-color: var(--accent);
+    color: var(--accent);
+    background-color: rgba(184, 134, 46, 0.1);
+  }
+
+  .auth-step__content h3 {
+    font-size: 18px;
+    margin-bottom: 4px;
+    color: var(--bg);
+  }
+
+  .auth-step__content p {
+    font-size: 14px;
+    color: rgba(250, 250, 250, 0.7);
+    margin: 0;
+  }
+
+  .auth-vault__visual {
+    position: relative;
+    border-radius: 4px;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    background-color: var(--dark-surface);
+  }
+
+  .auth-vault__visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Simulate macro shot scale */
+    transform: scale(1.05);
+  }
+
+  /* Loupe effect overlay */
+  .auth-vault__loupe {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 0 0 9999px rgba(15, 15, 15, 0.6);
+    pointer-events: none;
+  }
+
+  .auth-vault__loupe::after {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    right: -1px;
+    bottom: -1px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    opacity: 0.8;
+  }
+</style>
+
+<section class="auth-vault--{{ section.id }}">
+  <div class="auth-vault__container">
+    
+    <div class="auth-vault__text">
+      <div class="auth-vault__header">
+        <div class="auth-vault__badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          Verified Authentic
+        </div>
+        <h2 class="auth-vault__title">{{ section.settings.title | escape }}</h2>
+        <p style="color: rgba(250,250,250,0.7);">{{ section.settings.text | escape }}</p>
+      </div>
+
+      <div class="auth-vault__stepper">
+        {% for block in section.blocks %}
+          <div class="auth-step" {{ block.shopify_attributes }}>
+            <div class="auth-step__indicator">{{ forloop.index }}</div>
+            <div class="auth-step__content">
+              <h3>{{ block.settings.title | escape }}</h3>
+              <p>{{ block.settings.text | escape }}</p>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="auth-vault__visual">
+      {% if section.settings.image != blank %}
+        {{ section.settings.image | image_url: width: 1200 | image_tag: loading: 'lazy', alt: section.settings.image.alt | escape }}
+      {% else %}
+        {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+      {% endif %}
+      <div class="auth-vault__loupe"></div>
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Authentication Vault",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "THE AUTHENTICATION VAULT"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "We don't just broker cards. We acquire, inspect, and vault them. Here is our exact process."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Macro Photograph",
+      "info": "Use a high-detail close-up of a card or slab."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Process Step",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Step Title",
+          "default": "Sourced in Japan"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Step Description",
+          "default": "Acquired directly from trusted Tokyo dealers and verified distributors."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Authentication Vault",
+      "blocks": [
+        { "type": "step", "settings": { "title": "Sourced in Japan", "text": "Acquired directly from trusted Tokyo dealers." } },
+        { "type": "step", "settings": { "title": "Inspected", "text": "Under high-magnification for surface, edge, and print lines." } },
+        { "type": "step", "settings": { "title": "Photographed", "text": "Macro imagery of front, back, and holofoil." } },
+        { "type": "step", "settings": { "title": "Vaulted & Listed", "text": "Stored securely until it ships to you." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

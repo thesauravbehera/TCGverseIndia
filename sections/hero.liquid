@@ -1,0 +1,165 @@
+{% comment %}
+  Section: Hero
+  Description: Full-bleed macro photograph background, massive uppercase headline, pill buttons.
+{% endcomment %}
+
+{{ 'theme.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .hero-section--{{ section.id }} {
+    position: relative;
+    width: 100%;
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    background-color: var(--dark-bg); /* Fallback */
+    overflow: hidden;
+  }
+
+  .hero-section__bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+  }
+
+  .hero-section__bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  /* Dark gradient scrim for legibility */
+  .hero-section__scrim {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(15, 15, 15, 0.8) 0%, rgba(15, 15, 15, 0.4) 50%, rgba(15, 15, 15, 0.1) 100%);
+    z-index: 2;
+  }
+
+  .hero-section__content {
+    position: relative;
+    z-index: 3;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 5%;
+    color: var(--bg); /* Light text on dark bg */
+    width: 100%;
+  }
+
+  .hero-section__headline {
+    color: var(--bg);
+    margin-bottom: 24px;
+    max-width: 800px;
+  }
+
+  .hero-section__subhead {
+    font-size: clamp(18px, 2vw, 22px);
+    max-width: 600px;
+    color: rgba(250, 250, 250, 0.9);
+    margin-bottom: 48px; /* Spacing between groups */
+  }
+
+  .hero-section__actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+</style>
+
+<section class="hero-section--{{ section.id }}">
+  <div class="hero-section__bg">
+    {% if section.settings.image != blank %}
+      {{ section.settings.image | image_url: width: 2400 | image_tag: loading: 'eager', fetchpriority: 'high', alt: section.settings.image.alt | escape }}
+    {% else %}
+      {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
+    {% endif %}
+  </div>
+  
+  <div class="hero-section__scrim"></div>
+
+  <div class="hero-section__content">
+    {% if section.settings.headline != blank %}
+      <h1 class="display-text hero-section__headline">{{ section.settings.headline | escape }}</h1>
+    {% endif %}
+    
+    {% if section.settings.subhead != blank %}
+      <p class="hero-section__subhead">{{ section.settings.subhead | escape }}</p>
+    {% endif %}
+
+    <div class="hero-section__actions">
+      {% if section.settings.primary_cta_label != blank and section.settings.primary_cta_link != blank %}
+        <a href="{{ section.settings.primary_cta_link }}" class="pill-button pill-button--dark-surface">
+          {{ section.settings.primary_cta_label | escape }}
+        </a>
+      {% endif %}
+
+      {% if section.settings.secondary_cta_label != blank and section.settings.secondary_cta_link != blank %}
+        <a href="{{ section.settings.secondary_cta_link }}" class="pill-button pill-button--dark-surface-ghost">
+          {{ section.settings.secondary_cta_label | escape }}
+        </a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "TCG Hero",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Background Image",
+      "info": "Use a high-res macro photograph."
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Headline",
+      "default": "OWN THE ORIGINAL"
+    },
+    {
+      "type": "textarea",
+      "id": "subhead",
+      "label": "Subhead",
+      "default": "Verified Pokémon cards, sourced from Japan, delivered securely."
+    },
+    {
+      "type": "text",
+      "id": "primary_cta_label",
+      "label": "Primary Button Label",
+      "default": "Shop the Vault"
+    },
+    {
+      "type": "url",
+      "id": "primary_cta_link",
+      "label": "Primary Button Link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_cta_label",
+      "label": "Secondary Button Label",
+      "default": "How Verification Works"
+    },
+    {
+      "type": "url",
+      "id": "secondary_cta_link",
+      "label": "Secondary Button Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "TCG Hero"
+    }
+  ]
+}
+{% endschema %}
