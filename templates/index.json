@@ -74,6 +74,7 @@
         "cat_3": {
           "type": "category",
           "settings": {
+            "image": "shopify://shop_images/charizard.jpg",
             "title": "Slabs",
             "description": "Professionally graded and certified. Buy with the grade already proven.",
             "link": ""
