@@ -56,6 +56,7 @@
         "cat_1": {
           "type": "category",
           "settings": {
+            "image": "shopify://shop_images/cloudy-sky-from-above.jpg",
             "title": "Booster Boxes",
             "description": "Factory-sealed, direct from Japan. What's on the box is what's inside.",
             "link": ""
@@ -64,6 +65,7 @@
         "cat_2": {
           "type": "category",
           "settings": {
+            "image": "shopify://shop_images/Pokemon_Bulbasaur_133_132_Illustration_Rare_Mega_Evolution_-_Cgc_10.jpg",
             "title": "Singles",
             "description": "Individually inspected cards — front, back, and condition, verified before listing.",
             "link": ""
