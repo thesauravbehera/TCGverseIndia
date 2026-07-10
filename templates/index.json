@@ -173,14 +173,46 @@
       "block_order": [
         "quote_1"
       ]
+    },
+    "featured_boxes": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "Booster Boxes",
+        "products_to_show": 5
+      }
+    },
+    "featured_singles": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "Raw Singles",
+        "products_to_show": 5
+      }
+    },
+    "featured_slabs": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "Slabs",
+        "products_to_show": 5
+      }
+    },
+    "instagram": {
+      "type": "instagram-feed"
+    },
+    "faq": {
+      "type": "faq-accordion"
     }
   },
   "order": [
     "tcg_hero",
     "trust_strip",
     "category_grid",
+    "featured_boxes",
+    "featured_singles",
+    "featured_slabs",
     "auth_vault",
     "how_it_works",
-    "testimonials"
+    "testimonials",
+    "instagram",
+    "faq"
   ]
 }

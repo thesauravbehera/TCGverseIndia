@@ -1,0 +1,77 @@
+<section class="hero-carousel text-center" style="padding: 60px 0;">
+  <div class="container">
+    <div class="hero-carousel__content" style="max-width: 600px; margin: 0 auto; margin-bottom: 40px;">
+      <p style="font-size: 18px; line-height: 1.4; margin-bottom: 24px;">
+        {{ section.settings.text | escape }}
+      </p>
+      {% if section.settings.button_link %}
+        <a href="{{ section.settings.button_link }}" class="button">
+          {{ section.settings.button_text | escape }}
+        </a>
+      {% endif %}
+    </div>
+
+    <div class="hero-carousel__arch" style="display: flex; justify-content: center; gap: 10px; margin-top: 60px;">
+      {% for block in section.blocks %}
+        <div class="arch-item" style="transform: translateY({{ forloop.index0 | minus: 3 | abs | times: 15 }}px); transition: transform 0.3s ease;">
+          <img src="{{ block.settings.image | img_url: '400x400', crop: 'center' }}" alt="Character" style="border-radius: 20px; width: 120px; height: 120px; object-fit: cover; box-shadow: 0 10px 20px rgba(0,0,0,0.1);">
+        </div>
+      {% endfor %}
+    </div>
+    
+    <div class="explore-text" style="margin-top: 60px; font-weight: bold; letter-spacing: 1px;">
+      EXPLORE CHARACTERS
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero Carousel",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Hero Text",
+      "default": "your merch. Shoot the fit. Post it. Tag @wylln.merch We're sending vault-only pieces to everyone who posts wearing WYLLN. Post it -> get it. Simple as that. 🔥🖤"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "character_image",
+      "name": "Character Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Carousel",
+      "blocks": [
+        { "type": "character_image" },
+        { "type": "character_image" },
+        { "type": "character_image" },
+        { "type": "character_image" },
+        { "type": "character_image" },
+        { "type": "character_image" }
+      ]
+    }
+  ]
+}
+{% endschema %}

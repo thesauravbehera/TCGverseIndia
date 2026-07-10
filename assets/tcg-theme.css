@@ -22,9 +22,8 @@
   --danger: #D30005;
 
   /* Typography */
-  /* Inter Tight for headings, Inter for body - Make sure these are loaded via Shopify font picker or Google Fonts */
-  --font-heading-family: 'Inter Tight', 'Geist Sans', sans-serif;
-  --font-body-family: 'Inter', sans-serif;
+  --font-heading-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-body-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
   
   --font-weight-body: 400;
   --font-weight-medium: 510; /* UI labels */
@@ -52,6 +51,13 @@ h1, h2, h3, h4, h5, h6, .display-text {
   text-transform: uppercase;
   margin-top: 0;
   color: var(--fg);
+}
+
+.garamond-italic {
+  font-family: 'Garamond', 'EB Garamond', serif !important;
+  font-style: italic !important;
+  font-weight: normal !important;
+  text-transform: none !important;
 }
 
 .display-text {

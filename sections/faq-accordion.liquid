@@ -1,0 +1,88 @@
+<section class="faq" style="padding: 60px 0; background: #fff;">
+  <div class="container" style="max-width: 800px;">
+    <h2 class="text-center" style="font-size: 24px; margin-bottom: 40px;">FAQs</h2>
+    
+    <div class="faq-list">
+      {% for block in section.blocks %}
+        <details style="border-bottom: 1px solid #eaeaea; margin-bottom: 16px;">
+          <summary style="padding: 16px 0; font-weight: bold; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center;">
+            {{ block.settings.question | escape }}
+            <span style="font-size: 20px;">▾</span>
+          </summary>
+          <div style="padding-bottom: 16px; color: #666; line-height: 1.5;">
+            {{ block.settings.answer }}
+          </div>
+        </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<style>
+  details > summary::-webkit-details-marker {
+    display: none;
+  }
+  details[open] summary span {
+    transform: rotate(180deg);
+  }
+</style>
+
+{% schema %}
+{
+  "name": "FAQ Accordion",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "FAQ Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ Accordion",
+      "blocks": [
+        {
+          "type": "faq",
+          "settings": {
+            "question": "Can I return or exchange my order?",
+            "answer": "<p>Yes, we accept returns and exchanges within 7 days of delivery.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "How do I choose the right size?",
+            "answer": "<p>Please refer to our size guide on the product page.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "Will the print fade after washing?",
+            "answer": "<p>No, we use high-quality DTG printing that lasts.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "How long does delivery take?",
+            "answer": "<p>Standard delivery takes 3-5 business days.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
