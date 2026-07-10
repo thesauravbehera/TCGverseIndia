@@ -24,12 +24,6 @@
     "trust_strip": {
       "type": "trust-strip",
       "blocks": {
-        "stat_1": {
-          "type": "text",
-          "settings": {
-            "text": "500+ Cards In Stock"
-          }
-        },
         "stat_2": {
           "type": "text",
           "settings": {
@@ -50,7 +44,6 @@
         }
       },
       "block_order": [
-        "stat_1",
         "stat_2",
         "stat_3",
         "stat_4"
@@ -132,7 +125,8 @@
       ],
       "settings": {
         "title": "WHAT \"VERIFIED\" ACTUALLY MEANS",
-        "text": ""
+        "text": "",
+        "image": "shopify://shop_images/ad_eBay___240_00___Pitch_black_booster_box_PRE_ORDER_17th_July_release___Collectible_Card_Games__CC.jpg"
       }
     },
     "how_it_works": {
