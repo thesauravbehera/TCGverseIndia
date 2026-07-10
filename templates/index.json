@@ -1,13 +1,23 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "tcg_hero": {
       "type": "hero",
       "settings": {
-        "headline": "OWN THE ORIGINAL.",
-        "subhead": "Every card in our vault is sourced directly from Japan, verified by us, and shipped straight to your door — no third-party sellers, no guesswork.",
-        "primary_cta_label": "Shop the Vault",
+        "image": "shopify://shop_images/ChatGPT_Image_Jul_10_2026_02_12_42_PM.png",
+        "headline": "",
+        "subhead": "",
+        "primary_cta_label": "",
         "primary_cta_link": "shopify://collections/all",
-        "secondary_cta_label": "How Verification Works",
+        "secondary_cta_label": "",
         "secondary_cta_link": ""
       }
     },
@@ -44,7 +54,8 @@
         "stat_2",
         "stat_3",
         "stat_4"
-      ]
+      ],
+      "settings": {}
     },
     "category_grid": {
       "type": "category-grid",
@@ -53,21 +64,24 @@
           "type": "category",
           "settings": {
             "title": "Booster Boxes",
-            "description": "Factory-sealed, direct from Japan. What's on the box is what's inside."
+            "description": "Factory-sealed, direct from Japan. What's on the box is what's inside.",
+            "link": ""
           }
         },
         "cat_2": {
           "type": "category",
           "settings": {
             "title": "Singles",
-            "description": "Individually inspected cards — front, back, and condition, verified before listing."
+            "description": "Individually inspected cards — front, back, and condition, verified before listing.",
+            "link": ""
           }
         },
         "cat_3": {
           "type": "category",
           "settings": {
             "title": "Slabs",
-            "description": "Professionally graded and certified. Buy with the grade already proven."
+            "description": "Professionally graded and certified. Buy with the grade already proven.",
+            "link": ""
           }
         }
       },
@@ -75,7 +89,8 @@
         "cat_1",
         "cat_2",
         "cat_3"
-      ]
+      ],
+      "settings": {}
     },
     "auth_vault": {
       "type": "authentication-vault",
@@ -126,6 +141,7 @@
         "step_1": {
           "type": "step",
           "settings": {
+            "custom_svg": "",
             "title": "Browse the vault",
             "text": "Pick your card, box, or slab."
           }
@@ -133,6 +149,7 @@
         "step_2": {
           "type": "step",
           "settings": {
+            "custom_svg": "",
             "title": "Pay securely",
             "text": "Prepaid checkout, no surprises."
           }
@@ -140,6 +157,7 @@
         "step_3": {
           "type": "step",
           "settings": {
+            "custom_svg": "",
             "title": "Get confirmed instantly",
             "text": "WhatsApp + email confirmation the moment you order."
           }
@@ -147,6 +165,7 @@
         "step_4": {
           "type": "step",
           "settings": {
+            "custom_svg": "",
             "title": "It arrives protected",
             "text": "Packed to keep your card in the exact condition you bought it in."
           }
@@ -157,7 +176,10 @@
         "step_2",
         "step_3",
         "step_4"
-      ]
+      ],
+      "settings": {
+        "title": "HOW IT WORKS"
+      }
     },
     "testimonials": {
       "type": "testimonials",
@@ -172,47 +194,18 @@
       },
       "block_order": [
         "quote_1"
-      ]
-    },
-    "featured_boxes": {
-      "type": "featured-collection",
+      ],
       "settings": {
-        "title": "Booster Boxes",
-        "products_to_show": 5
+        "title": "COMMUNITY TRUST"
       }
-    },
-    "featured_singles": {
-      "type": "featured-collection",
-      "settings": {
-        "title": "Raw Singles",
-        "products_to_show": 5
-      }
-    },
-    "featured_slabs": {
-      "type": "featured-collection",
-      "settings": {
-        "title": "Slabs",
-        "products_to_show": 5
-      }
-    },
-    "instagram": {
-      "type": "instagram-feed"
-    },
-    "faq": {
-      "type": "faq-accordion"
     }
   },
   "order": [
     "tcg_hero",
     "trust_strip",
     "category_grid",
-    "featured_boxes",
-    "featured_singles",
-    "featured_slabs",
     "auth_vault",
     "how_it_works",
-    "testimonials",
-    "instagram",
-    "faq"
+    "testimonials"
   ]
 }
