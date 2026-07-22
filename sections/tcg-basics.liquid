@@ -1,116 +1,147 @@
 {% comment %}
-  Section: TCG Basics
-  Description: Explainer block covering SAR/SIR/UR rarities, PSA scaling, Japanese print premium.
+  Section: About Us + TCG Basics
+  Description: Combined Origin Story, Founder Trust Block, and TCG Basics.
 {% endcomment %}
 
 {{ 'theme.css' | asset_url | stylesheet_tag }}
 
 <style>
-  .tcg-basics {
+  .about-basics {
     padding: 80px 5%;
     background-color: var(--surface);
     color: var(--fg);
   }
 
-  .tcg-basics__container {
-    max-width: 800px; /* Narrower for optimal reading */
+  .about-basics__container {
+    max-width: 800px;
     margin: 0 auto;
   }
 
-  .tcg-basics__title {
+  .about-basics__title {
     margin-bottom: 48px;
     text-align: center;
+    font-size: 32px;
   }
 
-  .tcg-basics__block {
-    margin-bottom: 48px;
+  .about-basics__section-title {
+    font-size: 24px;
+    margin: 48px 0 24px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+  }
+
+  .about-basics__block {
+    margin-bottom: 32px;
   }
   
-  .tcg-basics__block:last-child {
+  .about-basics__block:last-child {
     margin-bottom: 0;
   }
 
-  .tcg-basics__block h3 {
+  .about-basics__block h3 {
     font-size: 20px;
-    margin-bottom: 16px;
+    margin-bottom: 12px;
     color: var(--fg);
-    display: flex;
-    align-items: center;
-    gap: 12px;
   }
 
-  .tcg-basics__block p {
+  .about-basics__block p {
     color: var(--muted);
     font-size: 16px;
     line-height: 1.6;
     margin-bottom: 16px;
   }
 
-  .tcg-basics__badge-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 16px;
+  .about-basics__founder-block {
+    background-color: var(--bg);
+    border-left: 4px solid var(--fg);
+    padding: 24px;
+    margin: 32px 0;
+    font-style: italic;
   }
 
-  .tcg-badge {
-    background-color: var(--bg);
-    border: 1px solid var(--border);
-    padding: 6px 12px;
+  .about-basics__cta {
+    display: inline-block;
+    margin-top: 48px;
+    padding: 16px 32px;
+    background-color: var(--fg);
+    color: var(--bg);
+    text-decoration: none;
+    font-weight: 600;
     border-radius: 4px;
-    font-size: 13px;
-    font-weight: var(--font-weight-medium);
-    color: var(--fg);
+    text-align: center;
+    width: 100%;
+    transition: opacity 0.2s;
+  }
+
+  .about-basics__cta:hover {
+    opacity: 0.9;
+  }
+
+  @media screen and (min-width: 750px) {
+    .about-basics__cta {
+      width: auto;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+      max-width: 300px;
+    }
   }
 </style>
 
-<section class="tcg-basics">
-  <div class="tcg-basics__container">
-    <h2 class="tcg-basics__title">{{ section.settings.title | escape }}</h2>
+<section class="about-basics">
+  <div class="about-basics__container">
+    <h1 class="about-basics__title">{{ section.settings.title | escape }}</h1>
 
-    <div class="tcg-basics__block">
-      <h3>1. The Rarity Tiers</h3>
-      <p>Modern Japanese Pokémon sets use a specific rarity scale that dictates pull rates and value. Unlike English sets, Japanese boxes guarantee certain pull ratios, making high-tier hits exponentially harder to pull.</p>
-      <div class="tcg-basics__badge-list">
-        <span class="tcg-badge">UR (Ultra Rare)</span>
-        <span class="tcg-badge">SAR (Special Art Rare)</span>
-        <span class="tcg-badge">SR (Super Rare)</span>
-        <span class="tcg-badge">AR (Art Rare)</span>
-      </div>
+    <!-- Origin Story -->
+    <div class="about-basics__block">
+      <h3>Origin Story</h3>
+      <p>TCGverse India didn't start as a business plan. It started as a collection — cards sourced carefully, one at a time, because I was tired of not knowing what I'd actually get from random sellers online. Enough people asked to buy from that collection that it became clear this needed to exist properly: a place where what you see is exactly what you get.</p>
     </div>
 
-    <div class="tcg-basics__block">
-      <h3>2. The Grading Scale (PSA)</h3>
-      <p>We source both raw and graded cards. Graded slabs are authenticated and encapsulated by Professional Sports Authenticator (PSA), the industry standard.</p>
-      <div class="tcg-basics__badge-list">
-        <span class="tcg-badge">PSA 10 (Gem Mint) - Flawless</span>
-        <span class="tcg-badge">PSA 9 (Mint) - Near perfect</span>
-        <span class="tcg-badge">PSA 8 (NM-MT) - Slight wear</span>
-      </div>
+    <!-- Founder Trust Block -->
+    <div class="about-basics__founder-block">
+      <p>TCGverse India is run directly — every single card is personally verified before it ships. Nothing here passes through a third party you can't trace.</p>
     </div>
 
-    <div class="tcg-basics__block">
-      <h3>3. The Japanese Premium</h3>
-      <p>Why collect Japanese prints? Japanese cards are printed in smaller facilities with drastically higher quality control than English prints. They feature superior texture, distinct holofoil patterns, silver borders, and pristine centering. They are the true original artifacts of the Pokémon TCG.</p>
+    <h2 class="about-basics__section-title">TCG Basics</h2>
+
+    <!-- TCG Basics Blocks -->
+    <div class="about-basics__block">
+      <h3>What makes a card rare?</h3>
+      <p>Rarity isn't just about the character — it's printed into the card itself. Look for symbols like SAR (Special Illustration Rare) or SIR — these feature full-panel artwork that breaks past the card's border. UR (Ultra Rare) cards use gold-plated or full-gold textured finishes. The rarer the print tier, the fewer exist per case of boxes opened.</p>
     </div>
+
+    <div class="about-basics__block">
+      <h3>How does grading work?</h3>
+      <p>A "raw" card is ungraded — its condition is based on what you or the seller can see. Once a card is professionally graded, it's sealed in a tamper-proof case with a numeric grade from 1–10. A Gem Mint 10 is essentially flawless — no visible print lines, perfect centering, sharp corners.</p>
+    </div>
+
+    <div class="about-basics__block">
+      <h3>Why do Japanese prints cost more?</h3>
+      <p>Japanese card stock uses tighter cutting tolerances and different holofoil texturing than Western prints — the borders come out cleaner, and it's genuinely easier for a Japanese print to achieve a perfect grade.</p>
+    </div>
+
+    <!-- CTA -->
+    <a href="/collections/all" class="about-basics__cta">Ready to see what's in the vault? &rarr; Shop Now</a>
+
   </div>
 </section>
 
 {% schema %}
 {
-  "name": "TCG Basics Primer",
+  "name": "About Us & TCG Basics",
   "tag": "section",
   "settings": [
     {
       "type": "text",
       "id": "title",
       "label": "Heading",
-      "default": "TCG BASICS: WHAT YOU NEED TO KNOW"
+      "default": "WHY TCGVERSE"
     }
   ],
   "presets": [
     {
-      "name": "TCG Basics Primer"
+      "name": "About Us & TCG Basics"
     }
   ]
 }

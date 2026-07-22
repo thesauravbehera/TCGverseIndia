@@ -25,8 +25,16 @@
   {%- endstyle -%}
 {%- endif -%}
 
+{%- liquid
+  assign visibility_class = ''
+  if section.settings.visibility == 'desktop'
+    assign visibility_class = ' small-hide'
+  elsif section.settings.visibility == 'mobile'
+    assign visibility_class = ' medium-hide large-up-hide'
+  endif
+-%}
 <slideshow-component
-  class="slider-mobile-gutter{% if section.settings.layout == 'grid' %} page-width{% endif %}{% if section.settings.show_text_below %} mobile-text-below{% endif %}"
+  class="slider-mobile-gutter{% if section.settings.layout == 'grid' %} page-width{% endif %}{% if section.settings.show_text_below %} mobile-text-below{% endif %}{{ visibility_class }}"
   role="region"
   aria-roledescription="{{ 'sections.slideshow.carousel' | t }}"
   aria-label="{{ section.settings.accessibility_info | escape }}"
@@ -270,6 +278,26 @@
     "groups": ["header", "footer"]
   },
   "settings": [
+    {
+      "type": "select",
+      "id": "visibility",
+      "options": [
+        {
+          "value": "all",
+          "label": "Desktop and Mobile"
+        },
+        {
+          "value": "desktop",
+          "label": "Desktop only"
+        },
+        {
+          "value": "mobile",
+          "label": "Mobile only"
+        }
+      ],
+      "default": "all",
+      "label": "Device visibility"
+    },
     {
       "type": "select",
       "id": "layout",

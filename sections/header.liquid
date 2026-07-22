@@ -112,6 +112,13 @@
 
 {% liquid
   assign header_tag = 'div'
+  assign visibility_class = ''
+
+  if section.settings.visibility == 'desktop'
+    assign visibility_class = ' small-hide'
+  elsif section.settings.visibility == 'mobile'
+    assign visibility_class = ' medium-hide large-up-hide'
+  endif
 
   if section.settings.sticky_header_type != 'none'
     assign header_tag = 'sticky-header'
@@ -122,7 +129,7 @@
   {% if header_tag == 'sticky-header' %}
     data-sticky-type="{{ section.settings.sticky_header_type }}"
   {% endif %}
-  class="header-wrapper color-{{ section.settings.color_scheme }} gradient{% if section.settings.show_line_separator %} header-wrapper--border-bottom{% endif %}"
+  class="header-wrapper color-{{ section.settings.color_scheme }} gradient{% if section.settings.show_line_separator %} header-wrapper--border-bottom{% endif %}{{ visibility_class }}"
 >
   {%- liquid
     assign social_links = false
@@ -472,6 +479,26 @@
   "class": "section-header",
   "max_blocks": 3,
   "settings": [
+    {
+      "type": "select",
+      "id": "visibility",
+      "options": [
+        {
+          "value": "all",
+          "label": "Desktop and Mobile"
+        },
+        {
+          "value": "desktop",
+          "label": "Desktop only"
+        },
+        {
+          "value": "mobile",
+          "label": "Mobile only"
+        }
+      ],
+      "default": "all",
+      "label": "Device visibility"
+    },
     {
       "type": "select",
       "id": "logo_position",
