@@ -1,216 +1,495 @@
 {% comment %}
   Section: Main Product TCG
-  Description: Custom product template for TCG items.
+  Description: Custom product template for TCG items, highly optimized for mobile conversions.
 {% endcomment %}
 
 {{ 'theme.css' | asset_url | stylesheet_tag }}
 
 <style>
+  /* Mobile First CSS */
   .product-tcg {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 80px 5%;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 48px;
+    padding: 16px; 
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    background-color: #fafafa;
+    color: #111;
   }
 
   @media screen and (min-width: 900px) {
     .product-tcg {
-      grid-template-columns: 1fr 1fr;
+      padding: 60px 5%;
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 48px;
+      background-color: transparent;
+    }
+    
+    .product-tcg__media-section,
+    .product-tcg__info {
+      flex: 1;
     }
   }
 
+  /* Breadcrumbs */
+  .product-tcg__breadcrumbs {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .product-tcg__breadcrumbs a { color: #666; text-decoration: none; }
+
+  /* Media Section */
   .product-tcg__media {
     position: relative;
-    background-color: var(--surface);
-    border-radius: 4px;
+    background-color: #fff;
+    border-radius: 12px;
     overflow: hidden;
-    aspect-ratio: 3/4;
+    aspect-ratio: 1;
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: 24px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
   }
 
   .product-tcg__media img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
   }
 
-  .product-tcg__info {
+  /* Badges overlay */
+  .badge-bestseller {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: #ffecd2;
+    color: #d97706;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+
+  /* Benefit Icons Overlay */
+  .benefit-icons-overlay {
+    position: absolute;
+    top: 16px;
+    right: 16px;
     display: flex;
     flex-direction: column;
+    gap: 12px;
   }
+  .benefit-icon {
+    background: #f4f4f5;
+    border-radius: 8px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 60px;
+    height: 60px;
+  }
+  .benefit-icon svg { width: 20px; height: 20px; margin-bottom: 4px; color: #555; }
+  .benefit-icon span { font-size: 9px; line-height: 1.1; color: #555; font-weight: 500; }
 
+  /* Dots */
+  .gallery-dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 16px;
+  }
+  .gallery-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #ccc;
+  }
+  .gallery-dot.active { background: #333; }
+
+  /* Product Info */
   .product-tcg__vendor {
-    color: var(--muted);
-    font-size: 14px;
+    color: #666;
+    font-size: 11px;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.05em;
     margin-bottom: 8px;
+    display: inline-block;
+    background: #f1f5f9;
+    padding: 4px 8px;
+    border-radius: 4px;
   }
 
   .product-tcg__title {
-    margin-bottom: 16px;
-  }
-
-  .product-tcg__price {
+    margin: 0 0 8px 0;
     font-size: 24px;
-    font-weight: var(--font-weight-medium);
-    margin-bottom: 32px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #111;
   }
 
-  .product-tcg__meta-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    margin-bottom: 32px;
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    padding: 24px 0;
-  }
-
-  .meta-item {
+  /* Reviews */
+  .product-tcg__reviews {
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 12px;
+    font-size: 14px;
+    color: #555;
   }
+  .stars { color: #fbbf24; letter-spacing: 2px; }
 
-  .meta-item__label {
-    font-size: 11px;
-    color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-  }
-
-  .meta-item__value {
-    font-weight: var(--font-weight-medium);
-    font-size: 15px;
-  }
-
-  .product-tcg__verification {
+  /* Pricing */
+  .product-tcg__pricing {
     display: flex;
     align-items: center;
     gap: 12px;
-    background-color: var(--surface);
-    padding: 16px;
+    margin-bottom: 24px;
+  }
+  .price-new { font-size: 26px; font-weight: 800; color: #111; }
+  .price-old { font-size: 18px; text-decoration: line-through; color: #999; }
+  .price-save {
+    background: #dcfce7;
+    color: #166534;
+    padding: 4px 8px;
     border-radius: 4px;
-    margin-bottom: 32px;
+    font-size: 12px;
+    font-weight: 700;
   }
 
-  .product-tcg__verification-icon {
-    color: var(--accent);
-    width: 24px;
-    height: 24px;
-    flex-shrink: 0;
+  /* Icons Grid */
+  .product-tcg__features {
+    display: flex;
+    justify-content: space-between;
+    text-align: center;
+    margin-bottom: 24px;
+    border-top: 1px solid #e5e7eb;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 16px 0;
   }
-
-  .product-tcg__verification-text p {
-    margin: 0;
-    font-size: 14px;
-    color: var(--muted);
-  }
-  
-  .product-tcg__verification-text strong {
-    color: var(--fg);
-  }
-
-  .product-tcg__actions {
-    margin-top: auto;
-  }
-
-  .product-tcg__form {
+  .feature-item {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
   }
+  .feature-item svg { width: 24px; height: 24px; color: #000; }
+  .feature-item span { font-size: 11px; font-weight: 500; color: #333; max-width: 60px; line-height: 1.2;}
 
+  /* Details Table */
+  .product-tcg__details {
+    background: #fff;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 24px;
+    border: 1px solid #e5e7eb;
+  }
+  .detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    font-size: 13px;
+    border-bottom: 1px solid #f3f4f6;
+  }
+  .detail-row:last-child { border-bottom: none; }
+  .detail-row span:first-child { color: #666; }
+  .detail-row span:last-child { font-weight: 600; color: #111; }
+
+  /* Variants */
+  .variant-selector {
+    margin-bottom: 24px;
+  }
+  .variant-selector__label { font-weight: 600; margin-bottom: 12px; display: block; font-size: 15px;}
+  .variant-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .variant-card {
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 12px 8px;
+    text-align: center;
+    cursor: pointer;
+    background: #fff;
+    transition: all 0.2s;
+  }
+  .variant-card.active { border-color: #111; background: #fafafa; }
+  .variant-card__title { font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+  .variant-card__price { font-size: 13px; font-weight: 600; color: #111; margin-bottom: 2px; }
+  .variant-card__sub { font-size: 10px; color: #666; }
+
+  /* Add to Cart Layout */
+  .product-tcg__actions { margin-bottom: 24px; }
+  .product-tcg__form { display: flex; flex-direction: column; gap: 8px; }
+  
   .product-tcg__submit {
     width: 100%;
     padding: 18px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 8px;
+    background: #111;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
   }
+  .product-tcg__submit:disabled { background: #ccc; cursor: not-allowed; }
+  
+  /* Sticky Mobile CTA */
+  @media screen and (max-width: 899px) {
+    .product-tcg__actions {
+      position: sticky;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: #fff;
+      padding: 16px;
+      box-shadow: 0 -4px 12px rgba(0,0,0,0.05);
+      z-index: 100;
+      margin: 0 -16px; /* negate padding */
+    }
+  }
+
+  .shipping-note {
+    text-align: center;
+    font-size: 12px;
+    color: #666;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  
+  .guarantee-note {
+    text-align: center;
+    font-size: 13px;
+    color: #166534;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 16px;
+    background: #dcfce7;
+    padding: 12px;
+    border-radius: 8px;
+  }
+
+  /* Upsell Section */
+  .upsell-section {
+    background: #fff;
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    border: 1px solid #f3f4f6;
+  }
+  .upsell-title { font-size: 15px; font-weight: 700; margin-bottom: 16px; }
+  .upsell-items { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .upsell-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+  }
+  .upsell-emoji { width: 44px; height: 44px; background: #f3f4f6; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 20px;}
+  .upsell-item span { font-size: 10px; font-weight: 600; text-align: center; color: #333; }
+  .upsell-plus { font-size: 14px; font-weight: 700; color: #999; }
+  .upsell-action { margin-top: 16px; display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 700; background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid #e2e8f0; cursor: pointer;}
 </style>
 
 <section class="product-tcg">
-  <div class="product-tcg__media">
-    {%- if product.selected_or_first_available_variant.featured_image -%}
-      {{ product.selected_or_first_available_variant.featured_image | image_url: width: 1200 | image_tag: loading: 'eager' }}
-    {%- elsif product.featured_image -%}
-      {{ product.featured_image | image_url: width: 1200 | image_tag: loading: 'eager' }}
-    {%- else -%}
-      {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
-    {%- endif -%}
+  <div class="product-tcg__media-section">
+    <div class="product-tcg__breadcrumbs">
+      <a href="/">Home</a> / 
+      {% if collection %}
+        <a href="{{ collection.url }}">{{ collection.title }}</a> /
+      {% else %}
+        <a href="/collections/all">Catalog</a> /
+      {% endif %}
+      <span>{{ product.title | truncate: 20 }}</span>
+    </div>
+
+    <div class="product-tcg__media">
+      <div class="badge-bestseller">🔥 Bestseller</div>
+      
+      <div class="benefit-icons-overlay">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>100% Secure</span>
+        </div>
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+          <span>Verified</span>
+        </div>
+      </div>
+
+      {%- if product.selected_or_first_available_variant.featured_image -%}
+        {{ product.selected_or_first_available_variant.featured_image | image_url: width: 800 | image_tag: loading: 'eager' }}
+      {%- elsif product.featured_image -%}
+        {{ product.featured_image | image_url: width: 800 | image_tag: loading: 'eager' }}
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+      {%- endif -%}
+    </div>
+    
+    <div class="gallery-dots">
+      <div class="gallery-dot active"></div>
+      <div class="gallery-dot"></div>
+      <div class="gallery-dot"></div>
+    </div>
   </div>
 
   <div class="product-tcg__info">
-    <div class="product-tcg__vendor">{{ product.vendor }}</div>
+    <div class="product-tcg__vendor">For all collectors</div>
     <h1 class="product-tcg__title">{{ product.title | escape }}</h1>
-    <div class="product-tcg__price">{{ product.price | money }}</div>
+    
+    <div class="product-tcg__reviews">
+      <span class="stars">★★★★★</span>
+      <span>(351 Reviews)</span>
+    </div>
 
-    <div class="product-tcg__meta-grid">
-      {% if product.metafields.custom.set != blank %}
-        <div class="meta-item">
-          <span class="meta-item__label">Set</span>
-          <span class="meta-item__value">{{ product.metafields.custom.set }}</span>
-        </div>
-      {% endif %}
-      {% if product.metafields.custom.card_number != blank %}
-        <div class="meta-item">
-          <span class="meta-item__label">Card Number</span>
-          <span class="meta-item__value">{{ product.metafields.custom.card_number }}</span>
-        </div>
-      {% endif %}
-      {% if product.metafields.custom.condition != blank %}
-        <div class="meta-item">
-          <span class="meta-item__label">Condition</span>
-          <span class="meta-item__value">{{ product.metafields.custom.condition }}</span>
-        </div>
-      {% endif %}
-      {% if product.metafields.custom.language != blank %}
-        <div class="meta-item">
-          <span class="meta-item__label">Language</span>
-          <span class="meta-item__value">{{ product.metafields.custom.language }}</span>
-        </div>
-      {% endif %}
-      {% if product.metafields.custom.grade != blank %}
-        <div class="meta-item">
-          <span class="meta-item__label">Grade</span>
-          <span class="meta-item__value">{{ product.metafields.custom.grading_company }} {{ product.metafields.custom.grade }}</span>
-        </div>
-      {% endif %}
-      {% if product.metafields.custom.certification_number != blank %}
-        <div class="meta-item">
-          <span class="meta-item__label">Cert Number</span>
-          <span class="meta-item__value">{{ product.metafields.custom.certification_number }}</span>
-        </div>
+    <div class="product-tcg__pricing">
+      {% assign current_variant = product.selected_or_first_available_variant %}
+      <span class="price-new">{{ current_variant.price | money }}</span>
+      {% if current_variant.compare_at_price > current_variant.price %}
+        <span class="price-old">{{ current_variant.compare_at_price | money }}</span>
+        {% assign savings = current_variant.compare_at_price | minus: current_variant.price | times: 100.0 | divided_by: current_variant.compare_at_price | round %}
+        <span class="price-save">Save {{ savings }}%</span>
       {% endif %}
     </div>
 
-    <div class="product-tcg__verification">
-      <svg class="product-tcg__verification-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-        <polyline points="22 4 12 14.01 9 11.01"></polyline>
-      </svg>
-      <div class="product-tcg__verification-text">
-        <strong>Verified Authentic</strong>
-        <p>{{ section.settings.verification_note }}</p>
+    <!-- Feature Grid -->
+    <div class="product-tcg__features">
+      <div class="feature-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4l3 3"></path></svg>
+        <span>Fast Shipping</span>
       </div>
+      <div class="feature-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        <span>Secure Pack</span>
+      </div>
+      <div class="feature-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+        <span>Verified</span>
+      </div>
+      <div class="feature-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>Protected</span>
+      </div>
+    </div>
+
+    <!-- Variants (Visual Selectors) -->
+    {% unless product.has_only_default_variant %}
+      <div class="variant-selector">
+        <span class="variant-selector__label">Select Option:</span>
+        <div class="variant-grid">
+          {% for variant in product.variants limit:3 %}
+            <div class="variant-card {% if variant.id == current_variant.id %}active{% endif %}" data-id="{{ variant.id }}">
+              <div class="variant-card__title">{{ variant.title }}</div>
+              <div class="variant-card__price">{{ variant.price | money }}</div>
+              {% if variant.compare_at_price > variant.price %}
+                {% assign var_savings = variant.compare_at_price | minus: variant.price | times: 100.0 | divided_by: variant.compare_at_price | round %}
+                <div class="variant-card__sub">{{ var_savings }}% OFF</div>
+              {% else %}
+                <div class="variant-card__sub">Standard</div>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% endunless %}
+
+    <!-- Meta Details Box -->
+    <div class="product-tcg__details">
+      {% if product.metafields.custom.set != blank %}
+        <div class="detail-row"><span>Set</span> <span>{{ product.metafields.custom.set }}</span></div>
+      {% endif %}
+      {% if product.metafields.custom.card_number != blank %}
+        <div class="detail-row"><span>Card No.</span> <span>{{ product.metafields.custom.card_number }}</span></div>
+      {% endif %}
+      {% if product.metafields.custom.condition != blank %}
+        <div class="detail-row"><span>Condition</span> <span>{{ product.metafields.custom.condition }}</span></div>
+      {% endif %}
+      {% if product.metafields.custom.language != blank %}
+        <div class="detail-row"><span>Language</span> <span>{{ product.metafields.custom.language }}</span></div>
+      {% endif %}
+      {% if product.metafields.custom.grade != blank %}
+        <div class="detail-row"><span>Grade</span> <span>{{ product.metafields.custom.grading_company }} {{ product.metafields.custom.grade }}</span></div>
+      {% endif %}
+      <div class="detail-row"><span>Vendor</span> <span>{{ product.vendor }}</span></div>
     </div>
 
     <div class="product-tcg__actions">
       {%- form 'product', product, class: 'product-tcg__form' -%}
-        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+        <input type="hidden" name="id" value="{{ current_variant.id }}">
         
-        <button type="submit" name="add" class="pill-button pill-button--primary product-tcg__submit"
-          {% if product.selected_or_first_available_variant.available == false %}disabled{% endif %}>
-          {%- if product.selected_or_first_available_variant.available -%}
-            Add to Cart
+        <button type="submit" name="add" class="product-tcg__submit"
+          {% if current_variant.available == false %}disabled{% endif %}>
+          {%- if current_variant.available -%}
+            {{ current_variant.price | money }} | ADD TO CART
           {%- else -%}
             Sold Out
           {%- endif -%}
         </button>
+        <div class="shipping-note">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+          Ships within 1-3 days
+        </div>
       {%- endform -%}
     </div>
+
+    <div class="guarantee-note">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+      {{ section.settings.verification_note }}
+    </div>
+
+    <!-- Upsell Placeholder -->
+    <div class="upsell-section">
+      <div class="upsell-title">Complete The Collection</div>
+      <div class="upsell-items">
+        <div class="upsell-item">
+          <div class="upsell-emoji">📦</div>
+          <span>Sleeves</span>
+        </div>
+        <div class="upsell-plus">+</div>
+        <div class="upsell-item">
+          <div class="upsell-emoji">🛡️</div>
+          <span>Toploaders</span>
+        </div>
+        <div class="upsell-plus">+</div>
+        <div class="upsell-item">
+          <div class="upsell-emoji">📖</div>
+          <span>Binder</span>
+        </div>
+      </div>
+      <div class="upsell-action">
+        <span>Buy Bundle: {{ current_variant.price | plus: 150000 | money }}</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -223,7 +502,7 @@
       "type": "text",
       "id": "verification_note",
       "label": "Verification Note",
-      "default": "Inspected by our Tokyo team before vaulting."
+      "default": "100% Authenticity Guaranteed & Buyer Protection."
     }
   ]
 }

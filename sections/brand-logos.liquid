@@ -1,0 +1,115 @@
+{% comment %}
+  Section: Brand Logos
+  Description: A simple horizontal strip of brand logos mimicking the reference.
+{% endcomment %}
+
+{{ 'theme.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .brand-logos--{{ section.id }} {
+    padding: 40px 5%;
+    background-color: #fff;
+    border-top: 1px solid #f1f5f9;
+    border-bottom: 1px solid #f1f5f9;
+  }
+
+  .brand-logos__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 32px;
+  }
+
+  @media screen and (min-width: 768px) {
+    .brand-logos__container {
+      justify-content: space-between;
+      gap: 16px;
+    }
+  }
+
+  .brand-logo-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+    text-decoration: none;
+    color: #111;
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: -0.02em;
+  }
+
+  .brand-logo-item:hover {
+    opacity: 1;
+  }
+
+  .brand-logo-item img {
+    max-height: 32px;
+    width: auto;
+    object-fit: contain;
+  }
+</style>
+
+<section class="brand-logos--{{ section.id }}">
+  <div class="brand-logos__container">
+    {% for block in section.blocks %}
+      <a href="{{ block.settings.link | default: '#' }}" class="brand-logo-item" {{ block.shopify_attributes }}>
+        {% if block.settings.image != blank %}
+          {{ block.settings.image | image_url: height: 64 | image_tag: loading: 'lazy', alt: block.settings.title | escape }}
+        {% else %}
+          <span>{{ block.settings.title }}</span>
+        {% endif %}
+      </a>
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Brand Logos",
+  "tag": "section",
+  "class": "section",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "brand",
+      "name": "Brand",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Logo Image (Transparent PNG)"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Brand Name (Fallback)",
+          "default": "Brand"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brand Logos",
+      "blocks": [
+        { "type": "brand", "settings": { "title": "Pokémon" } },
+        { "type": "brand", "settings": { "title": "One Piece" } },
+        { "type": "brand", "settings": { "title": "Lorcana" } },
+        { "type": "brand", "settings": { "title": "PSA" } },
+        { "type": "brand", "settings": { "title": "BGS" } },
+        { "type": "brand", "settings": { "title": "CGC" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

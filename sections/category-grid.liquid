@@ -1,113 +1,130 @@
 {% comment %}
-  Section: Category Grid
-  Description: Asymmetric 3-column Antigravity-style grid for Booster Boxes, Singles, Slabs.
+  Section: Shop by Category
+  Description: Horizontal grid of category cards mimicking GadgetX design.
 {% endcomment %}
 
 {{ 'theme.css' | asset_url | stylesheet_tag }}
 
 <style>
   .category-grid--{{ section.id }} {
-    padding: 80px 5%;
-    background-color: var(--bg);
+    padding: 60px 5%;
+    background-color: var(--bg, #f8f9fa); /* Slight off-white to make cards pop */
   }
+
+  .category-grid__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto 32px auto;
+  }
+
+  .category-grid__header h2 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #111;
+    margin: 0;
+  }
+
+  .category-grid__view-all {
+    font-size: 14px;
+    font-weight: 600;
+    color: #555;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .category-grid__view-all:hover { color: #111; }
 
   .category-grid__container {
     max-width: 1200px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 32px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
   }
 
-  /* Antigravity asymmetric layout */
-  @media screen and (min-width: 900px) {
+  @media screen and (min-width: 768px) {
     .category-grid__container {
-      grid-template-columns: repeat(12, 1fr);
-      grid-auto-flow: dense;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
     }
+  }
 
-    .category-card:nth-child(1) { grid-column: span 7; }
-    .category-card:nth-child(2) { grid-column: span 5; }
-    .category-card:nth-child(3) { grid-column: span 12; } /* Full width for the last one */
+  @media screen and (min-width: 1024px) {
+    .category-grid__container {
+      grid-template-columns: repeat({{ section.blocks.size | at_most: 6 }}, 1fr);
+    }
   }
 
   .category-card {
-    position: relative;
-    background-color: var(--surface);
-    border-radius: 4px;
-    overflow: hidden;
+    background-color: #fff;
+    border-radius: 16px;
+    padding: 24px 16px;
     text-decoration: none;
     display: flex;
     flex-direction: column;
-    min-height: 400px;
-    group: hover;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .category-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
   }
 
   .category-card__image-wrapper {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
+    width: 120px;
+    height: 120px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .category-card__image-wrapper img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
-  }
-
-  .category-card:hover .category-card__image-wrapper img {
-    transform: scale(1.05);
-  }
-
-  .category-card__scrim {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 50%;
-    background: linear-gradient(to top, rgba(15,15,15,0.8), transparent);
-    z-index: 1;
-  }
-
-  .category-card__content {
-    position: relative;
-    z-index: 2;
-    margin-top: auto;
-    padding: 32px;
-    color: var(--bg);
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    mix-blend-mode: multiply; /* Removes white bg if image isn't perfectly transparent */
   }
 
   .category-card__title {
-    color: var(--bg);
-    margin-bottom: 8px;
+    color: #111;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 4px;
   }
 
-  .category-card__desc {
-    color: rgba(250, 250, 250, 0.8);
-    font-size: 15px;
+  .category-card__subtitle {
+    color: #6b7280;
+    font-size: 12px;
     margin: 0;
   }
 </style>
 
 <section class="category-grid--{{ section.id }}">
+  <div class="category-grid__header">
+    <h2>Shop by Category</h2>
+    <a href="/collections/all" class="category-grid__view-all">View All Categories <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+  </div>
+
   <div class="category-grid__container">
     {% for block in section.blocks %}
       <a href="{{ block.settings.link }}" class="category-card" {{ block.shopify_attributes }}>
         <div class="category-card__image-wrapper">
           {% if block.settings.image != blank %}
-            {{ block.settings.image | image_url: width: 1200 | image_tag: loading: 'lazy', alt: block.settings.image.alt | escape }}
+            {{ block.settings.image | image_url: width: 300 | image_tag: loading: 'lazy', alt: block.settings.image.alt | escape }}
           {% else %}
             {{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg' }}
           {% endif %}
         </div>
-        <div class="category-card__scrim"></div>
         <div class="category-card__content">
-          <h2 class="category-card__title">{{ block.settings.title | escape }}</h2>
-          <p class="category-card__desc">{{ block.settings.description | escape }}</p>
+          <div class="category-card__title">{{ block.settings.title | escape }}</div>
+          <p class="category-card__subtitle">{{ block.settings.subtitle | escape }}</p>
         </div>
       </a>
     {% endfor %}
@@ -116,7 +133,7 @@
 
 {% schema %}
 {
-  "name": "Category Grid",
+  "name": "Shop by Category",
   "tag": "section",
   "class": "section",
   "settings": [],
@@ -124,24 +141,24 @@
     {
       "type": "category",
       "name": "Category Card",
-      "limit": 3,
+      "limit": 6,
       "settings": [
         {
           "type": "image_picker",
           "id": "image",
-          "label": "Image"
+          "label": "Image (Transparent PNG recommended)"
         },
         {
           "type": "text",
           "id": "title",
           "label": "Title",
-          "default": "Category"
+          "default": "Smartphones"
         },
         {
           "type": "text",
-          "id": "description",
-          "label": "1-Line Description",
-          "default": "Shop our verified collection."
+          "id": "subtitle",
+          "label": "Subtitle",
+          "default": "Stay Connected"
         },
         {
           "type": "url",
@@ -153,11 +170,13 @@
   ],
   "presets": [
     {
-      "name": "Category Grid",
+      "name": "Shop by Category",
       "blocks": [
-        { "type": "category", "settings": { "title": "Sealed Booster Boxes", "description": "Authentic Japanese drops." } },
-        { "type": "category", "settings": { "title": "Graded Slabs", "description": "PSA & BGS authenticated." } },
-        { "type": "category", "settings": { "title": "Raw Singles", "description": "High-res macro scanned." } }
+        { "type": "category", "settings": { "title": "Booster Boxes", "subtitle": "Factory Sealed" } },
+        { "type": "category", "settings": { "title": "Booster Packs", "subtitle": "Single Packs" } },
+        { "type": "category", "settings": { "title": "Single Cards", "subtitle": "High-Res Scanned" } },
+        { "type": "category", "settings": { "title": "Graded Slabs", "subtitle": "PSA & BGS" } },
+        { "type": "category", "settings": { "title": "Accessories", "subtitle": "Protect Your Cards" } }
       ]
     }
   ]

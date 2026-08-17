@@ -1,0 +1,200 @@
+{% comment %}
+  Section: Promo Banners
+  Description: 3-column promotional banners serving as a strong End CTA.
+{% endcomment %}
+
+{{ 'theme.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .promo-banners--{{ section.id }} {
+    padding: 60px 5%;
+    background-color: var(--bg, #f8f9fa);
+  }
+
+  .promo-banners__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  @media screen and (min-width: 900px) {
+    .promo-banners__container {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .promo-banner {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 280px;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    transition: transform 0.2s;
+  }
+
+  .promo-banner:hover {
+    transform: translateY(-4px);
+  }
+
+  .promo-banner__image {
+    position: absolute;
+    bottom: -10%;
+    right: -10%;
+    width: 60%;
+    height: auto;
+    object-fit: contain;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .promo-banner__content {
+    position: relative;
+    z-index: 2;
+    max-width: 70%;
+  }
+
+  .promo-banner__tag {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+    opacity: 0.8;
+  }
+
+  .promo-banner__title {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0 0 8px 0;
+  }
+
+  .promo-banner__desc {
+    font-size: 14px;
+    margin: 0 0 24px 0;
+    opacity: 0.9;
+  }
+
+  .promo-banner__btn {
+    background: #fff;
+    color: #111;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+
+  /* Specific Banner Styles */
+  .promo-banner--1 {
+    background-color: #111;
+    color: #fff;
+  }
+  
+  .promo-banner--2 {
+    background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%);
+    color: #fff;
+  }
+
+  .promo-banner--3 {
+    background-color: #fff;
+    color: #111;
+  }
+  .promo-banner--3 .promo-banner__btn {
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    box-shadow: none;
+  }
+</style>
+
+<section class="promo-banners--{{ section.id }}">
+  <div class="promo-banners__container">
+    {% for block in section.blocks limit: 3 %}
+      <a href="{{ block.settings.link }}" class="promo-banner promo-banner--{{ forloop.index }}" {{ block.shopify_attributes }}>
+        <div class="promo-banner__content">
+          <div class="promo-banner__tag">{{ block.settings.tag | escape }}</div>
+          <h3 class="promo-banner__title">{{ block.settings.title | escape }}</h3>
+          <p class="promo-banner__desc">{{ block.settings.description | escape }}</p>
+          {% if block.settings.btn_label != blank %}
+            <button class="promo-banner__btn">{{ block.settings.btn_label | escape }}</button>
+          {% endif %}
+        </div>
+        {% if block.settings.image != blank %}
+          {{ block.settings.image | image_url: width: 600 | image_tag: loading: 'lazy', class: 'promo-banner__image' }}
+        {% endif %}
+      </a>
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Promo Banners",
+  "tag": "section",
+  "class": "section",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "banner",
+      "name": "Banner",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Small Tag",
+          "default": "MEGA DEALS"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Up to 40% Off"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Description",
+          "default": "On Selected Items"
+        },
+        {
+          "type": "text",
+          "id": "btn_label",
+          "label": "Button Label",
+          "default": "Shop Deals"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Floating Image (Transparent PNG)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Promo Banners",
+      "blocks": [
+        { "type": "banner", "settings": { "tag": "Vault Sale", "title": "Up to 40% Off", "description": "Select slabs & singles", "btn_label": "Shop Deals" } },
+        { "type": "banner", "settings": { "tag": "New Arrivals", "title": "Latest Drops", "description": "Japanese Booster Boxes", "btn_label": "Explore Now" } },
+        { "type": "banner", "settings": { "tag": "Accessories", "title": "Protect Your Art", "description": "Premium sleeves & cases", "btn_label": "Shop Protection" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

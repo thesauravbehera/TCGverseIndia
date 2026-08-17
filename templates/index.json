@@ -58,33 +58,53 @@
           "settings": {
             "image": "shopify://shop_images/cloudy-sky-from-above.jpg",
             "title": "Booster Boxes",
-            "description": "Factory-sealed, direct from Japan. What's on the box is what's inside.",
-            "link": ""
+            "subtitle": "Factory Sealed",
+            "link": "shopify://collections/booster-boxes"
           }
         },
         "cat_2": {
           "type": "category",
           "settings": {
-            "image": "shopify://shop_images/Pokemon_Bulbasaur_133_132_Illustration_Rare_Mega_Evolution_-_Cgc_10.jpg",
-            "title": "Singles",
-            "description": "Individually inspected cards — front, back, and condition, verified before listing.",
-            "link": ""
+            "image": "",
+            "title": "Booster Packs",
+            "subtitle": "Single Packs",
+            "link": "shopify://collections/booster-packs"
           }
         },
         "cat_3": {
           "type": "category",
           "settings": {
+            "image": "shopify://shop_images/Pokemon_Bulbasaur_133_132_Illustration_Rare_Mega_Evolution_-_Cgc_10.jpg",
+            "title": "Single Cards",
+            "subtitle": "High-Res Scanned",
+            "link": "shopify://collections/single-cards"
+          }
+        },
+        "cat_4": {
+          "type": "category",
+          "settings": {
             "image": "shopify://shop_images/charizard.jpg",
-            "title": "Slabs",
-            "description": "Professionally graded and certified. Buy with the grade already proven.",
-            "link": ""
+            "title": "Graded Slabs",
+            "subtitle": "PSA & BGS",
+            "link": "shopify://collections/graded-slabs"
+          }
+        },
+        "cat_5": {
+          "type": "category",
+          "settings": {
+            "image": "",
+            "title": "Accessories",
+            "subtitle": "Protect Your Cards",
+            "link": "shopify://collections/accessories"
           }
         }
       },
       "block_order": [
         "cat_1",
         "cat_2",
-        "cat_3"
+        "cat_3",
+        "cat_4",
+        "cat_5"
       ],
       "settings": {}
     },
@@ -195,6 +215,112 @@
       "settings": {
         "title": "COMMUNITY TRUST"
       }
+    },
+    "promo_banners": {
+      "type": "promo-banners",
+      "blocks": {
+        "banner_1": {
+          "type": "banner",
+          "settings": {
+            "tag": "Vault Sale",
+            "title": "Up to 40% Off",
+            "description": "Select slabs & singles",
+            "btn_label": "Shop Deals",
+            "link": "shopify://collections/all",
+            "image": ""
+          }
+        },
+        "banner_2": {
+          "type": "banner",
+          "settings": {
+            "tag": "New Arrivals",
+            "title": "Latest Drops",
+            "description": "Japanese Booster Boxes",
+            "btn_label": "Explore Now",
+            "link": "shopify://collections/booster-boxes",
+            "image": ""
+          }
+        },
+        "banner_3": {
+          "type": "banner",
+          "settings": {
+            "tag": "Accessories",
+            "title": "Protect Your Art",
+            "description": "Premium sleeves & cases",
+            "btn_label": "Shop Protection",
+            "link": "shopify://collections/accessories",
+            "image": ""
+          }
+        }
+      },
+      "block_order": [
+        "banner_1",
+        "banner_2",
+        "banner_3"
+      ],
+      "settings": {}
+    },
+    "brand_logos": {
+      "type": "brand-logos",
+      "blocks": {
+        "brand_1": {
+          "type": "brand",
+          "settings": {
+            "title": "Pokémon",
+            "link": "#",
+            "image": ""
+          }
+        },
+        "brand_2": {
+          "type": "brand",
+          "settings": {
+            "title": "One Piece",
+            "link": "#",
+            "image": ""
+          }
+        },
+        "brand_3": {
+          "type": "brand",
+          "settings": {
+            "title": "Lorcana",
+            "link": "#",
+            "image": ""
+          }
+        },
+        "brand_4": {
+          "type": "brand",
+          "settings": {
+            "title": "PSA",
+            "link": "#",
+            "image": ""
+          }
+        },
+        "brand_5": {
+          "type": "brand",
+          "settings": {
+            "title": "BGS",
+            "link": "#",
+            "image": ""
+          }
+        },
+        "brand_6": {
+          "type": "brand",
+          "settings": {
+            "title": "CGC",
+            "link": "#",
+            "image": ""
+          }
+        }
+      },
+      "block_order": [
+        "brand_1",
+        "brand_2",
+        "brand_3",
+        "brand_4",
+        "brand_5",
+        "brand_6"
+      ],
+      "settings": {}
     }
   },
   "order": [
@@ -203,6 +329,8 @@
     "category_grid",
     "auth_vault",
     "how_it_works",
-    "testimonials"
+    "testimonials",
+    "promo_banners",
+    "brand_logos"
   ]
 }
